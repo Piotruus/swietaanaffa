@@ -57,6 +57,9 @@ public final class SwiatecznaSkrzynka extends JavaPlugin {
         MESSAGES.put("list-empty", "&7Brak nagród. Użyj &e/{label} edytuj &7lub &e/{label} dodaj&7.");
         MESSAGES.put("broadcast", "&b&lSKRZYNKA &8» &e{player} &7wylosował &f{item} &7ze &bŚwiątecznej Skrzynki &7(szansa &b{chance}%&7)!");
         MESSAGES.put("title", "&a&lGratulacje!");
+        MESSAGES.put("pack-no-url", "&cNajpierw wpisz link do paczki w config.yml (resource-pack.url) i zrób /{label} reload.");
+        MESSAGES.put("pack-sent", "&aWysłano paczkę zasobów graczowi &e{player}&a.");
+        MESSAGES.put("pack-failed", "&cPaczka zasobów się nie wczytała (&e{status}&c). Sprawdź resource-pack.url i sha1 w config.yml.");
     }
 
     private final LegacyComponentSerializer legacy = LegacyComponentSerializer.builder()
@@ -73,6 +76,7 @@ public final class SwiatecznaSkrzynka extends JavaPlugin {
     private GuiManager gui;
     private AnimationManager animation;
     private IdleAnimator idle;
+    private PackSender packs;
 
     @Override
     public void onEnable() {
@@ -88,10 +92,12 @@ public final class SwiatecznaSkrzynka extends JavaPlugin {
         chests = new ChestManager(this);
         gui = new GuiManager(this);
         animation = new AnimationManager(this);
+        packs = new PackSender(this);
 
         getServer().getPluginManager().registerEvents(chests, this);
         getServer().getPluginManager().registerEvents(gui, this);
         getServer().getPluginManager().registerEvents(animation, this);
+        getServer().getPluginManager().registerEvents(packs, this);
 
         PluginCommand command = getCommand("swiatecznaskrzynka");
         if (command != null) {
@@ -160,6 +166,10 @@ public final class SwiatecznaSkrzynka extends JavaPlugin {
 
     public AnimationManager animation() {
         return animation;
+    }
+
+    public PackSender packs() {
+        return packs;
     }
 
     // ---------------------------------------------------------------- teksty

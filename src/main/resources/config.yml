@@ -81,3 +81,15 @@ idle-animation:
   particles: true
   # iskry krążące wokół skrzynki
   orbit-particles: true
+
+# Paczka z teksturami skrzynki (model 3D + klucz).
+# Plugin wysyła ją graczom OBOK paczki Twojego serwera – niczego nie trzeba scalać.
+# Wrzuć FIRESTAR_swiateczna_skrzynka_pack.zip pod bezpośredni link (np. GitHub: https://github.com/NICK/REPO/raw/main/FIRESTAR_swiateczna_skrzynka_pack.zip)
+resource-pack:
+  url: ""
+  # SHA-1 pliku zip (40 znaków). Zostaw puste, jeśli nie znasz – wtedy działa bez sprawdzania sumy.
+  sha1: ""
+  send-on-join: true
+  # true = gracz bez paczki zostanie wyrzucony. Zostaw false.
+  force: false
+  prompt: "&bŚwiąteczna Skrzynka: zaakceptuj paczkę z teksturami"

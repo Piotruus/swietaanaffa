@@ -48,6 +48,7 @@ public final class SkrzynkaCommand implements TabExecutor {
             case "usunitem" -> usunItem(sender, label, args);
             case "wyczysc" -> wyczysc(sender, label, args);
             case "skala" -> skala(sender, label, args);
+            case "pack" -> pack(sender, label, args);
             case "reload" -> reload(sender);
             default -> plugin.send(sender, "unknown", "{label}", label);
         }
@@ -73,6 +74,7 @@ public final class SkrzynkaCommand implements TabExecutor {
             line(sender, "/" + label + " usunitem <slot>", "usuwa item ze skrzynki");
             line(sender, "/" + label + " wyczysc potwierdz", "usuwa wszystkie nagrody");
             line(sender, "/" + label + " skala <liczba>", "rozmiar skrzynki w świecie (domyślnie 1.15)");
+            line(sender, "/" + label + " pack [gracz]", "wysyła paczkę z teksturami (do testu)");
             line(sender, "/" + label + " reload", "przeładowuje config i nagrody");
         }
     }
@@ -356,6 +358,31 @@ public final class SkrzynkaCommand implements TabExecutor {
         plugin.send(sender, "scale-set", "{scale}", SwiatecznaSkrzynka.fmt(value));
     }
 
+    private void pack(CommandSender sender, String label, String[] args) {
+        if (!admin(sender)) {
+            return;
+        }
+        if (!plugin.packs().hasUrl()) {
+            plugin.send(sender, "pack-no-url", "{label}", label);
+            return;
+        }
+        Player target;
+        if (args.length >= 2) {
+            target = Bukkit.getPlayerExact(args[1]);
+            if (target == null) {
+                plugin.send(sender, "player-not-found", "{player}", args[1]);
+                return;
+            }
+        } else {
+            target = playerOnly(sender);
+            if (target == null) {
+                return;
+            }
+        }
+        plugin.packs().send(target);
+        plugin.send(sender, "pack-sent", "{player}", target.getName());
+    }
+
     private void reload(CommandSender sender) {
         if (!admin(sender)) {
             return;
@@ -407,7 +434,7 @@ public final class SkrzynkaCommand implements TabExecutor {
             List<String> subs = new ArrayList<>(List.of("pomoc", "podglad", "otworz"));
             if (admin) {
                 subs.addAll(List.of("klucz", "dajpodglad", "ustaw", "usun", "edytuj", "dodaj", "lista",
-                        "waga", "usunitem", "wyczysc", "skala", "reload"));
+                        "waga", "usunitem", "wyczysc", "skala", "pack", "reload"));
             }
             for (String s : subs) {
                 if (s.startsWith(args[0].toLowerCase(Locale.ROOT))) {
@@ -422,7 +449,7 @@ public final class SkrzynkaCommand implements TabExecutor {
         String sub = args[0].toLowerCase(Locale.ROOT);
         if (args.length == 2) {
             switch (sub) {
-                case "klucz", "otworz", "dajpodglad" -> {
+                case "klucz", "otworz", "dajpodglad", "pack" -> {
                     for (Player p : Bukkit.getOnlinePlayers()) {
                         if (p.getName().toLowerCase(Locale.ROOT).startsWith(args[1].toLowerCase(Locale.ROOT))) {
                             out.add(p.getName());
