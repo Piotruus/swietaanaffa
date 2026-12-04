@@ -1,0 +1,21 @@
+name: SwiatecznaSkrzynka
+version: '${project.version}'
+main: pl.firestar.swiatecznaskrzynka.SwiatecznaSkrzynka
+api-version: '1.21'
+author: FIRESTAR
+description: Swiateczna Skrzynka - skrzynka 3D z podgladem dropu i animacja otwierania
+commands:
+  swiatecznaskrzynka:
+    description: Swiateczna Skrzynka
+    usage: /<command> pomoc
+    aliases: [skrzynkaswiateczna, sskrzynka]
+permissions:
+  swiatecznaskrzynka.admin:
+    description: Administracja Swiatecznej Skrzynki
+    default: op
+  swiatecznaskrzynka.podglad:
+    description: Podglad dropu
+    default: true
+  swiatecznaskrzynka.otworz:
+    description: Otwieranie skrzynki kluczem
+    default: true

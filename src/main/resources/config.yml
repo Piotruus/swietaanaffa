@@ -1,0 +1,83 @@
+# ===================== Świąteczna Skrzynka =====================
+# Wiadomości (sekcja "messages") dopisują się tu automatycznie przy pierwszym uruchomieniu.
+# Kolory: &c, &l itd. oraz hex &#RRGGBB.
+
+chest:
+  # Rozmiar skrzynki w świecie (1.0 = 1 kratka). Możesz zmienić komendą /swiatecznaskrzynka skala <liczba>
+  scale: 1.15
+  # Item bazowy, na który nakładany jest model 3D (nie musisz tego zmieniać)
+  display-material: PAPER
+  # Dodatkowy obrót skrzynki w stopniach (jeśli przód skrzynki patrzy w złą stronę, wpisz 180)
+  rotation-offset: 0
+
+gui:
+  title: "Świąteczna Skrzynka"
+  editor-title: "&8Edycja nagród – Świąteczna Skrzynka"
+  show-chance: true
+  chance-lore:
+    - ""
+    - "&7Szansa: &b{chance}%"
+
+preview-item:
+  name: "&b&lŚwiąteczna Skrzynka &7(podgląd)"
+  lore:
+    - "&7Postaw, aby stała w tym miejscu"
+    - "&7skrzynka z podglądem nagród."
+  item-model: "firestar:swiateczna_skrzynka"
+  # czy item znika po postawieniu skrzynki
+  consume: false
+
+key:
+  # czy do otwarcia skrzynki komendą /swiatecznaskrzynka otworz potrzebny jest klucz
+  required: true
+  material: TRIPWIRE_HOOK
+  name: "&6&lKlucz do Świątecznej Skrzynki"
+  lore:
+    - "&7Użyj komendy &e/swiatecznaskrzynka otworz"
+    - "&7aby otworzyć świąteczną skrzynkę!"
+  item-model: "firestar:klucz"
+
+animation:
+  title: "&c&lŚwiąteczna Skrzynka"
+  # liczba przesunięć ruletki (więcej = dłuższa animacja)
+  steps: 40
+  # ozdoby górnego i dolnego rzędu (migają na zmianę); pusta lista = brak ozdób
+  decoration:
+    - RED_CANDLE
+    - GREEN_CANDLE
+    - WHITE_CANDLE
+  pointer: LANTERN
+  # po ilu tickach od wylosowania zamyka się okno (20 ticków = 1 sekunda)
+  close-delay-ticks: 50
+  # czy pokazywać trzęsącą się skrzynkę 3D przed graczem
+  show-chest: true
+
+snow:
+  enabled: true
+  interval-ticks: 5
+  count: 8
+  radius: 1.6
+  height: 3.2
+  sparkles: true
+
+broadcast:
+  # ogłoszenie na czacie, gdy gracz wylosuje item z szansą mniejszą lub równą wartości poniżej (w %)
+  enabled: true
+  threshold-percent: 10.0
+
+# Animacje postawionej skrzynki podglądowej (podskoki, obroty, iskry)
+idle-animation:
+  enabled: true
+  # co ile sekund (losowo od-do) skrzynka robi animację
+  min-seconds: 4
+  max-seconds: 8
+  # dostępne: hop-spin (skok z obrotem), double-hop (dwa skoki), pirouette (szybki piruet), wobble (kołysanie)
+  variants:
+    - hop-spin
+    - double-hop
+    - pirouette
+    - wobble
+  sounds: true
+  particles: true
+  # iskry krążące wokół skrzynki
+  orbit-particles: true
